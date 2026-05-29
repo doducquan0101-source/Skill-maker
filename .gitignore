@@ -1,0 +1,31 @@
+# Source book files for production-notes.md enrichment — NEVER commit (copyright)
+books/
+*.pdf
+*.epub
+*.mobi
+*.azw3
+
+# Scratch / generated audio + MIDI from /cook
+recordings/
+slices/
+stems/
+*.wav
+*.aif
+*.aiff
+*.flac
+*.mid
+!docs/**/*.mid
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (if Claude Collider is cloned inside the repo)
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
