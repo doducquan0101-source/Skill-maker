@@ -117,12 +117,14 @@ The owner has digital production books to use as the authoritative source. When
 provided, distill them into this file under per-topic headings and **cite the
 book + chapter** inline so the skill can reference grounded technique.
 
-**Ingested so far (Tier 1):**
-- *Mixing Secrets for the Small Studio* — Mike Senior (MS)
-- *Music Theory for Computer Musicians* — Michael Hewitt (MTCM)
-- *The SuperCollider Book, 2nd ed.* — Wilson, Cottle & Collins (SCB)
+**Ingested so far:**
+- *Mixing Secrets for the Small Studio* — Mike Senior (MS) [Tier 1]
+- *Music Theory for Computer Musicians* — Michael Hewitt (MTCM) [Tier 1]
+- *The SuperCollider Book, 2nd ed.* — Wilson, Cottle & Collins (SCB) [Tier 1]
+- *The Computer Music Tutorial, 2nd ed.* — Curtis Roads (CMT) [Tier 3]
 
-Tier 2/3 (Dance Music Manual, Making Beats, Curtis Roads, etc.) not yet ingested.
+Remaining: Tier 2 (Dance Music Manual, Making Beats, …) and one more book the
+owner is sending — not yet ingested.
 
 > **To enrich further:** upload the book files in chat; Claude distills + cites
 > them here. Source files are gitignored (copyright) — only notes are committed.
@@ -198,5 +200,34 @@ Tier 2/3 (Dance Music Manual, Making Beats, Curtis Roads, etc.) not yet ingested
   granular clouds and stutters; `Warp1`/`PlayBuf` for time-stretch/resample —
   the core of the experimental-rap "texture over polish" sound.
 
-<!-- More notes appended here as Tier 2/3 books are ingested. -->
+## Sound design & sample transformation — Curtis Roads (CMT)
+
+*From CMT Ch.13 (Granular), Ch.14 (Subtractive), Ch.16 (FM), Ch.17 (Waveshaping),
+Ch.31 (Pitch-Time Changing).*
+
+- **Subtractive = rich source → filter (CMT Ch.14).** Pass a spectrally rich
+  source (sawtooth, impulse train, **white noise**) through a filter that carves
+  the spectrum. White noise → **colored noise** via filtering is the basis of
+  hats/percussion (`WhiteNoise → HPF/BPF`); saw → `RLPF` with resonance for the
+  rage lead. The cutoff is the −3 dB / half-power point.
+- **Granular for experimental texture (CMT Ch.13).** A grain is ~**1–100 ms**;
+  below 1 ms it's heard as a click. Layer many grains into **"clouds"**, or
+  granulate sampled sounds for stutters/textures. (Roads cites Alberto de Campo's
+  SuperCollider granular code — pairs directly with SCB Ch.16 `GrainBuf`/`TGrains`.)
+- **FM for metallic/aggressive timbres (CMT Ch.16).** A modulator varies the
+  carrier's frequency; the **modulation index** sets how many sidebands (i.e.
+  brightness). **Harmonic** carrier:modulator ratios → musical tones; **inharmonic**
+  ratios → metallic/bell/clangorous timbres — handy for rage leads and gnarly FM
+  basses.
+- **Waveshaping = distortion via a transfer function (CMT Ch.17),** and it's
+  **amplitude-sensitive** — harder drive adds more harmonics. This is exactly the
+  `.tanh` saturation on the 808: push harder for grit, ease off to clean up.
+- **Repitch vs pitch-time (CMT Ch.31).** **Varispeed** changes pitch *and* duration
+  together (the vinyl/tape "repitch": chipmunk up, slow-and-low down) — the classic
+  sample-flip move. To change pitch *without* length (or vice-versa) use a **phase
+  vocoder**; for natural vocal chops use **formant-corrected** pitch shifting so
+  they don't chipmunk. → `sample_prep.py pitch` covers the basic case; reach for
+  formant correction on vocal chops.
+
+<!-- More notes appended here as remaining books are ingested. -->
 
