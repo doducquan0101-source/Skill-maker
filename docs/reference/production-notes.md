@@ -122,9 +122,13 @@ book + chapter** inline so the skill can reference grounded technique.
 - *Music Theory for Computer Musicians* — Michael Hewitt (MTCM) [Tier 1]
 - *The SuperCollider Book, 2nd ed.* — Wilson, Cottle & Collins (SCB) [Tier 1]
 - *The Computer Music Tutorial, 2nd ed.* — Curtis Roads (CMT) [Tier 3]
+- *Dance Music Manual, 2nd ed.* — Rick Snoman (DMM) [Tier 2]
+- *Making Beats: The Art of Sample-Based Hip-Hop* — Joseph Schloss (MB) [Tier 2]
+- *Microsound* — Curtis Roads [Tier 3]
+- *Composing Electronic Music: A New Aesthetic* — Curtis Roads [Tier 3]
+- *Designing Sound* — Andy Farnell [Tier 3]
 
-Remaining: Tier 2 (Dance Music Manual, Making Beats, …) and one more book the
-owner is sending — not yet ingested.
+Remaining: one more book the owner is sending — not yet ingested.
 
 > **To enrich further:** upload the book files in chat; Claude distills + cites
 > them here. Source files are gitignored (copyright) — only notes are committed.
@@ -228,6 +232,43 @@ Ch.31 (Pitch-Time Changing).*
   vocoder**; for natural vocal chops use **formant-corrected** pitch shifting so
   they don't chipmunk. → `sample_prep.py pitch` covers the basic case; reach for
   formant correction on vocal chops.
+
+## Production & sampling craft — Tier 2
+
+*From Dance Music Manual (DMM) — Rick Snoman; Making Beats (MB) — Joseph Schloss.*
+
+- **Timing is feel (DMM).** Notes pushed *behind* the beat feel laid-back; pushed
+  *ahead* feel intense/nervous. Use micro-timing deliberately per section.
+- **Swing & layered quantize (DMM).** Swing quantize shifts the grid to
+  alternating long/short slots; layer 2–3 takes at *different* quantize settings
+  to build a complex, human groove (great for hats and basslines).
+- **The sidechain "pump" recipe (DMM):** set the threshold just below the kick
+  peak, **ratio ≈4:1, fast attack**, then tune **release** so the compressor
+  recovers just before the next kick. Pump the 808/pads off the kick for the
+  rage/dance bounce; "mix pumping" on the bus balances sparse vs full sections —
+  use sparingly. (Same device MS Ch.13 frames as deliberate aggression.)
+- **Chop vs loop (MB).** *Chopping* = split a sampled phrase into segments and
+  reorder them; *looping* = repeat a longer phrase with little change.
+- **Always flip it (MB).** The core sample-based ethic: don't reuse a sample as-is
+  ("biting") — chop/transform it into "something totally different." This is the
+  anti-generic rule for `/cook`'s sample branch: **transform, don't just loop.**
+
+## Experimental depth & sound design — Tier 3
+
+*From Microsound & Composing Electronic Music (Roads); Designing Sound (Farnell).*
+
+- **Compose across time scales (Roads, *Microsound* "Time Scales of Music";
+  *Composing EM* "Multiscale organization").** Sound is nested — from the micro
+  scale (grains) through the sound object to overall form. Build *and vary*
+  experimental beats at the grain level, not just the note level; think of form as
+  multiscale.
+- **Rhythm as process (*Composing EM* "Processes of rhythm").** Treat rhythm
+  generatively and heterogeneously rather than as a fixed grid — grounds the
+  experimental lane's polymeter / odd-grouping approach.
+- **Procedural sound design (Farnell, *Designing Sound*).** Build a sound "from
+  first principles, guided by analysis and synthesis" — analyze the target, model
+  it, then synthesize — rather than reaching for a sample. Reinforces the
+  synthesis-first 808/lead/texture design in `/cook`.
 
 <!-- More notes appended here as remaining books are ingested. -->
 
