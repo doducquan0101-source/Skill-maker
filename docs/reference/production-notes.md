@@ -114,13 +114,89 @@ wall-of-sound). Contrast is still the goal; predictability is the enemy.
 ## Enriching from books
 
 The owner has digital production books to use as the authoritative source. When
-provided, distill them into this file under per-topic headings (e.g. *808
-tuning*, *trap hat programming*, *arrangement*, *mixing*) and **cite the book +
-chapter** inline so the skill can reference grounded technique. Until then,
-`/cook` falls back to the general knowledge above.
+provided, distill them into this file under per-topic headings and **cite the
+book + chapter** inline so the skill can reference grounded technique.
 
-> **To enrich:** drop the book files (PDF/EPUB) somewhere in the repo or tell
-> Claude their path, and confirm it's OK to read them. Claude will expand the
-> relevant sections here and mark them as book-sourced.
+**Ingested so far (Tier 1):**
+- *Mixing Secrets for the Small Studio* — Mike Senior (MS)
+- *Music Theory for Computer Musicians* — Michael Hewitt (MTCM)
+- *The SuperCollider Book, 2nd ed.* — Wilson, Cottle & Collins (SCB)
 
-<!-- BOOK-SOURCED NOTES BELOW (appended as books are ingested) -->
+Tier 2/3 (Dance Music Manual, Making Beats, Curtis Roads, etc.) not yet ingested.
+
+> **To enrich further:** upload the book files in chat; Claude distills + cites
+> them here. Source files are gitignored (copyright) — only notes are committed.
+
+<!-- ================= BOOK-SOURCED NOTES ================= -->
+
+## Low end & 808s — grounded technique
+
+*From MS Ch.3 "Low-End Damage Limitation" + the compression chapter (Ch.13).*
+
+- **High-pass everything except kick and 808.** "Apart from the kick drum and the
+  bass, there's generally not much going on below 120–150 Hz" (Phil Tan, MS Ch.3).
+  HPF pads/leads/hats to clear mud and protect headroom. In SuperCollider:
+  `HPF.ar(sig, 120)` on non-bass voices.
+- **Keep serious sub on the fewest tracks** — ideally just the 808. Replacing
+  sub-100 Hz with a dedicated sub-bass synth is "a common hip-hop and R&B trick"
+  (MS Ch.3) and gives precise control of the low end. This is exactly the 808-as-
+  bassline approach.
+- **Too much bass *lowers* perceived loudness.** Dave Pensado: if bass is too loud,
+  "every time the [kick] hits the vocal level sounds like it's dropping 3 dB"
+  (MS Ch.3). Watch subsonics — they eat headroom without adding audible level.
+  → For `/cook`'s in-engine loudness step: tame sub before pushing the master.
+- **Sidechain "pump" is a deliberate rage/dance device.** Compressing the whole
+  range from the kick transient (pumping/breathing) "lends sounds an artificial
+  sense of aggression and power" and is "a standard dance-music effect" (MS Ch.13).
+  Use a kick-triggered amp duck on 808/pads for the rage pump.
+- **Parallel kick attack:** a second, hard-compressed kick bus with added top end
+  makes it "as if the drummer was hitting it harder" (Pensado, MS Ch.13).
+
+## EQ & mixing discipline
+
+*From MS EQ chapter + Ch.13.*
+
+- **Most tracks need only a high-pass filter** — if nothing's wrong, don't EQ
+  (MS). Reach for EQ only to fix a defined problem.
+- **Wide Q for tonal shaping, narrow Q for problems.** "I generally use very wide
+  Qs on everything… narrow-bandwidth boosting takes the music out of most
+  instruments" (Chuck Ainlay, MS). Use narrow **notches** only to remove specific
+  dissonant resonances.
+- **Multiband on drums** to compress an over-loud kick low end without pumping the
+  rest of the loop (MS Ch.13).
+
+## Harmony, key & mood
+
+*From MTCM Ch.4 (scales) + Ch.6 (chord progressions).*
+
+- **Mode → mood (MTCM Ch.4 "Modes and Emotions"):** Aeolian / natural minor =
+  *melancholic, despairing*; **Phrygian = mystical, darker, middle-eastern** (the
+  go-to for menace in rage/trap); Locrian = *unstable, uncomfortable* (sparingly,
+  for dread). Pick the mode to the brief's emotion.
+- **Harmonic minor** raises the 7th a semitone (step pattern `2 1 2 2 1 3 1`),
+  sounding "exotic," and enables a major **dominant→tonic** resolution not
+  available in natural minor (MTCM Ch.4). Useful for a tense melodic hook.
+- **Progressions (MTCM Ch.6):** four chords is the common length; keep them simple
+  (triads) for beats. Starting points: `i–iv–v–i`, `VI–iv–i–v`, `i–iv–VI–v`. Vary
+  the **harmonic rhythm** (how often chords change per bar) for movement rather
+  than adding more chords.
+- **Tune the 808 to the chord root** so the bassline *is* the harmony.
+
+## SuperCollider engine idioms
+
+*From SCB Ch.2 (Unit Generator), Ch.6 (Events & Patterns), Ch.16 (Microsound).*
+
+- **Synthesis (SCB Ch.2):** kick/808 = `SinOsc.ar(XLine.kr(highHz, lowHz, t))`
+  through `EnvGen.kr(Env.perc(...), doneAction:2)`, with `.tanh` for saturation;
+  hats = `WhiteNoise`/`LFNoise` → `HPF`/`BPF` + short perc env; filters `LPF/HPF/
+  BPF/RLPF` for movement. (Validated by our headless NRT render.)
+- **Sequencing (SCB Ch.6):** use **`Pbind`** with `\dur`, `\amp`, `\degree`/
+  `\freq`; **`Pseq`** for repeating drum/step patterns; **`Pwhite`/`Pxrand`** for
+  humanized timing/velocity variation; wrap in **`Pdef`** so patterns can be
+  hot-swapped live during the jam.
+- **Experimental textures (SCB Ch.16):** **`GrainBuf`/`TGrains`/`GrainSin`** for
+  granular clouds and stutters; `Warp1`/`PlayBuf` for time-stretch/resample —
+  the core of the experimental-rap "texture over polish" sound.
+
+<!-- More notes appended here as Tier 2/3 books are ingested. -->
+
